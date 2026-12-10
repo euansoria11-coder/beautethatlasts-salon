@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Salon feedback | Beauté That Lasts</title><link rel="stylesheet" th:href="@{/css/salon.css}"></head>
+<body><div th:replace="~{user/user-layout :: shell(6, ~{::content})}">
+<main th:fragment="content" class="user-content">
+    <span class="eyebrow">Feedback</span><h1>Tell us about your visit.</h1>
+    <p class="notice" th:if="${message}" th:text="${message}"></p><p class="notice" th:if="${error}" th:text="${error}"></p>
+    <form class="card" style="max-width:680px;margin:28px auto" th:action="@{/user/feedback}" method="post">
+        <div class="field"><label for="customerName">Name (optional)</label><input id="customerName" name="customerName" maxlength="120"></div>
+        <div class="field"><label for="email">Email (optional)</label><input id="email" name="email" type="email" maxlength="254"></div>
+        <div class="field"><label for="rating">Rating</label><select id="rating" name="rating" required><option value="5">5 - Excellent</option><option value="4">4 - Good</option><option value="3">3 - Okay</option><option value="2">2 - Poor</option><option value="1">1 - Very poor</option></select></div>
+        <div class="field"><label for="comment">Comment</label><textarea id="comment" name="comment" required maxlength="2000"></textarea></div>
+        <button class="btn" type="submit">Submit feedback</button>
+    </form>
+</main></div></body></html>

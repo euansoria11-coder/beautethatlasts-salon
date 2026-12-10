@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Create account | Beauté That Lasts</title><link rel="stylesheet" th:href="@{/css/salon.css}">
+</head>
+<body>
+<main class="user-shell" style="min-height:100vh;padding:18px;background:var(--cream)">
+    <section style="min-height:calc(100vh - 36px);position:relative;display:grid;grid-template-rows:auto 1fr;overflow:hidden;border-radius:24px;background:var(--plum);color:var(--cream)">
+        <a class="brand" style="margin:38px 4vw 0;border:0" th:href="@{/user/page1}"><span class="brand-mark">✿</span><span class="brand-name">Beauté That Lasts<small>SALON</small></span></a>
+        <div class="auth-form" style="align-self:center;margin:0 auto;padding:35px 20px;color:var(--cream)">
+            <h2 style="margin-top:0;font-size:36px">Create your account</h2>
+            <p style="color:#d0b4b2">Join us and make your next salon visit easier.</p>
+            <form th:action="@{/customer/register}" th:object="${registrationForm}" method="post">
+                <p class="notice" th:if="${#fields.hasGlobalErrors()}" th:each="err : ${#fields.globalErrors()}" th:text="${err}"></p>
+                <div class="field"><label for="fullName" style="color:#f1ddd2">Full name</label><input id="fullName" th:field="*{fullName}" autocomplete="name" required maxlength="120"><small th:errors="*{fullName}"></small></div>
+                <div class="field"><label for="email" style="color:#f1ddd2">Email address</label><input id="email" type="email" th:field="*{email}" autocomplete="email" required maxlength="254"><small th:errors="*{email}"></small></div>
+                <div class="field"><label for="phone" style="color:#f1ddd2">Phone number</label><input id="phone" th:field="*{phone}" autocomplete="tel" required maxlength="30"><small th:errors="*{phone}"></small></div>
+                <div class="field"><label for="password" style="color:#f1ddd2">Password</label><input id="password" type="password" th:field="*{password}" autocomplete="new-password" minlength="8" maxlength="72" required><small th:errors="*{password}"></small></div>
+                <div class="field"><label for="confirmPassword" style="color:#f1ddd2">Confirm password</label><input id="confirmPassword" type="password" th:field="*{confirmPassword}" autocomplete="new-password" required><small th:errors="*{confirmPassword}"></small></div>
+                <button class="btn btn-rose" type="submit">Create account <span>→</span></button>
+            </form>
+            <p style="margin-top:20px;text-align:center;color:#d0b4b2">Already registered? <a th:href="@{/user/page1}"><strong style="color:var(--rose)">Sign in</strong></a></p>
+        </div>
+    </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Manage appointments | Beauté That Lasts</title><link rel="stylesheet" th:href="@{/css/salon.css}"></head>
+<body><div th:replace="~{admin/admin-layout :: shell('Manage appointments', 'Customer bookings saved in the salon database.', 4, 'Appointments', ~{::content})}">
+<main th:fragment="content" class="page-content">
+    <section class="page-head"><div><span class="eyebrow">Appointments / Staff journey</span><h1>Manage appointments</h1><p>Customer bookings saved in the salon database.</p></div><span class="page-number">PAGE 04 / 21</span></section>
+    <p th:text="${appointments.size() + ' appointment records'}">0 appointment records</p>
+    <section class="card">
+        <h2>Appointment records</h2>
+        <div class="table-wrap" style="margin-top:14px">
+            <table><thead><tr><th>Client / Reference</th><th>Service</th><th>Appointment</th><th>Price</th><th>Status</th><th>Update</th></tr></thead>
+                <tbody>
+                    <tr th:each="appointment : ${appointments}">
+                        <td><strong th:text="${appointment.customer.fullName}">Customer</strong><br><span th:text="${appointment.customer.email}">Email</span><br><span th:text="${appointment.reference}">Reference</span></td>
+                        <td th:text="${appointment.serviceName}">Service</td>
+                        <td><span th:text="${appointment.appointmentDate}">Date</span><br><span th:text="${appointment.appointmentTime}">Time</span></td>
+                        <td th:text="${'₱' + #numbers.formatDecimal(appointment.price, 1, 'COMMA', 2, 'POINT')}">₱0.00</td>
+                        <td><span class="pill" th:text="${appointment.status}">BOOKED</span></td>
+                        <td><form th:action="@{/admin/appointments/status}" method="post">
+                            <input type="hidden" name="id" th:value="${appointment.id}">
+                            <select name="status"><option th:each="status : ${statuses}" th:value="${status}" th:text="${status}" th:selected="${status == appointment.status}"></option></select>
+                            <button class="btn" type="submit">Save</button>
+                        </form></td>
+                    </tr>
+                    <tr th:if="${appointments.isEmpty()}"><td colspan="6">No appointments have been booked yet.</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main></div></body></html>

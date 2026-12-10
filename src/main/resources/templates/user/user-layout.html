@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<body>
+<div th:fragment="shell(page, content)" class="user-shell">
+    <header class="user-topbar">
+        <a class="brand" th:href="@{/customer/account}">
+            <span class="brand-mark">✿</span>
+            <span class="brand-name">Beauté That Lasts<small>SALON</small></span>
+        </a>
+        <div class="user-topbar-right">
+            <span class="step-badge" th:text="${'STEP ' + #numbers.formatInteger(page, 2) + ' / 07'}">STEP 02 / 07</span>
+        </div>
+    </header>
+    <div class="user-layout">
+        <aside class="journey">
+            <span class="eyebrow">Booking journey</span>
+            <h2>Your visit <span style="float:right;font:10px 'DM Sans',sans-serif" th:text="${page + ' of 7'}">2 of 7</span></h2>
+            <div class="journey-steps">
+                <a class="journey-step" th:href="@{/user/page1}" th:classappend="${page == 1 ? ' active' : ''}"><span class="journey-num">1</span>Welcome</a>
+                <a class="journey-step" th:href="@{/user/page2}" th:classappend="${page == 2 ? ' active' : ''}"><span class="journey-num">2</span>Book</a>
+                <a class="journey-step" th:href="@{/user/page3}" th:classappend="${page == 3 ? ' active' : ''}"><span class="journey-num">3</span>Submit</a>
+                <a class="journey-step" th:href="@{/user/page4}" th:classappend="${page == 4 ? ' active' : ''}"><span class="journey-num">4</span>Payment</a>
+                <a class="journey-step" th:href="@{/user/page5}" th:classappend="${page == 5 ? ' active' : ''}"><span class="journey-num">5</span>Receipt</a>
+                <a class="journey-step" th:href="@{/user/page6}" th:classappend="${page == 6 ? ' active' : ''}"><span class="journey-num">6</span>Feedback</a>
+                <a class="journey-step" th:href="@{/user/page7}" th:classappend="${page == 7 ? ' active' : ''}"><span class="journey-num">7</span>Log out</a>
+            </div>
+        </aside>
+        <main class="user-content" th:replace="${content}"></main>
+    </div>
+</div>
+</body>
+</html>

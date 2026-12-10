@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Update status | Beauté That Lasts</title><link rel="stylesheet" th:href="@{/css/salon.css}"></head>
+<body><div th:replace="~{admin/admin-layout :: shell('Update status', 'Keep every visit in sync with the front desk and service team.', 5, 'Appointments', ~{::content})}">
+<main th:fragment="content" class="page-content">
+    <section class="page-head"><div><span class="eyebrow">Appointments / Staff journey</span><h1>Update status</h1><p>Keep every visit in sync with the front desk and service team.</p></div><span class="page-number">PAGE 05 / 21</span></section>
+    <div class="columns">
+        <section class="card"><h2>Today’s appointments</h2><p>06 October 2026 · Current front-desk statuses</p>
+            <div class="table-wrap"><table><thead><tr><th>Appointment</th><th>Client</th><th>Time</th><th>Status</th></tr></thead><tbody><tr><td>AP-0602</td><td>Mia Santos</td><td>10:00 AM</td><td><span class="pill">Confirmed</span></td></tr><tr><td>AP-0601</td><td>Ella Cruz</td><td>08:30 AM</td><td>Completed</td></tr><tr><td>AP-0603</td><td>Bea Lim</td><td>01:00 PM</td><td><span class="pill">Confirmed</span></td></tr><tr><td>AP-0604</td><td>Camille Ong</td><td>12:00 PM</td><td><span class="pill rose">Canceled</span></td></tr><tr><td>AP-0605</td><td>Liza Tan</td><td>04:00 PM</td><td><span class="pill">Confirmed</span></td></tr></tbody></table></div>
+            <div class="notice" style="margin-top:14px"><strong>Status is not payment</strong><br>A completed visit still needs its service record and payment. Canceled appointments are removed from the active schedule.</div>
+        </section>
+        <div class="stack"><section class="dark-card"><span class="eyebrow">Selected visit · AP-0602</span><h2 style="margin-top:13px">Silk Press &amp; Treatment</h2><p>Mia Santos · Ana Reyes</p><hr style="border:0;border-top:1px solid #694a52"><p>Scheduled <strong style="float:right;color:white">10:00–11:30</strong></p><p>Service fee <strong style="float:right;color:white">₱1,200</strong></p><p>Current status</p><span class="pill">Confirmed</span></section>
+            <section class="card"><h2>Choose a status</h2><div class="choice-row"><a class="choice selected" href="#confirmed">● Confirmed</a><a class="choice" href="#completed">○ Completed</a><a class="choice" href="#canceled">○ Canceled</a></div><p>Confirmed keeps the visit on today’s schedule. Mark completed after providing the service.</p><a class="btn" th:href="@{/admin/page6}">Save appointment status ✓</a></section></div>
+    </div>
+</main></div></body></html>

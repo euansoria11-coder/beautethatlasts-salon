@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Customer feedback | Beauté That Lasts</title><link rel="stylesheet" th:href="@{/css/salon.css}"></head>
+<body><div th:replace="~{admin/admin-layout :: shell('Customer feedback', 'Read feedback saved from customers.', 21, 'Reports', ~{::content})}">
+<main th:fragment="content" class="page-content">
+    <section class="page-head"><div><span class="eyebrow">Reports / Feedback</span><h1>Customer feedback</h1><p>Submitted feedback records are stored in the database.</p></div></section>
+    <section class="stack"><article class="card" th:each="entry : ${feedback}">
+        <span class="pill" th:text="${entry.rating + ' / 5'}">5 / 5</span>
+        <p th:text="${entry.comment}">Feedback comment</p>
+        <small th:text="${entry.customerName == null ? 'Anonymous' : entry.customerName}">Anonymous</small>
+        <small th:text="${entry.createdAt}">Date</small>
+    </article><p th:if="${feedback.isEmpty()}">No feedback submitted.</p></section>
+</main></div></body></html>

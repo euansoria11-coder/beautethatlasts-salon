@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Manage inventory | Beauté That Lasts</title><link rel="stylesheet" th:href="@{/css/salon.css}"></head>
+<body><div th:replace="~{admin/admin-layout :: shell('Manage inventory', 'Manage stock and inspect every quantity movement.', 14, 'Inventory', ~{::content})}">
+<main th:fragment="content" class="page-content">
+    <section class="page-head"><div><span class="eyebrow">Inventory / Database</span><h1>Manage inventory</h1><p>Stock adjustments create a movement record and an audit-history entry.</p></div></section>
+    <p class="notice" th:if="${message}" th:text="${message}"></p><p class="notice" th:if="${error}" th:text="${error}"></p>
+    <section class="card"><h2>Add an inventory item</h2>
+        <form th:action="@{/admin/inventory}" method="post" class="field-row">
+            <div class="field"><label>SKU</label><input name="sku" required maxlength="80"></div>
+            <div class="field"><label>Item name</label><input name="name" required maxlength="120"></div>
+            <div class="field"><label>Unit</label><input name="unit" placeholder="bottle, box, mL" required maxlength="30"></div>
+            <div class="field"><label>Starting quantity</label><input name="quantity" type="number" min="0" required></div>
+            <div class="field"><label>Low-stock threshold</label><input name="reorderLevel" type="number" min="0" required></div>
+            <button class="btn" type="submit">Add item</button>
+        </form>
+    </section>
+    <section class="card" style="margin-top:20px"><h2>Stock items</h2>
+        <div class="table-wrap"><table><thead><tr><th>SKU / Item</th><th>On hand</th><th>Update item</th><th>Receive / use stock</th></tr></thead>
+            <tbody><tr th:each="item : ${items}">
+                <td><strong th:text="${item.name}">Item</strong><br><span th:text="${item.sku + ' · ' + item.unit}">SKU</span></td>
+                <td><span th:text="${item.quantityOnHand}">0</span> <span th:text="${item.unit}">unit</span><br><span th:text="${'Reorder at ' + item.reorderLevel}">Threshold</span></td>
+                <td><form th:action="@{/admin/inventory/update}" method="post">
+                    <input type="hidden" name="id" th:value="${item.id}">
+                    <input name="name" th:value="${item.name}" aria-label="Item name" required>
+                    <input name="unit" th:value="${item.unit}" aria-label="Unit" required>
+                    <input name="reorderLevel" type="number" min="0" th:value="${item.reorderLevel}" aria-label="Reorder threshold" required>
+                    <button class="btn" type="submit">Save</button>
+                </form></td>
+                
+<td>
+    <!-- ADD STOCK TO EXISTING ITEM -->
+    <form th:action="@{/admin/inventory/receive}" method="post">
+        <input type="hidden" name="id" th:value="${item.id}">
+
+        <input
+            name="quantity"
+            type="number"
+            min="1"
+            placeholder="Quantity to add"
+            required>
+
+        <input
+            name="reason"
+            placeholder="Reason for adding stock"
+            required
+            maxlength="500">
+
+        <button class="btn" type="submit">+ Add stock</button>
+    </form>
+
+    <hr>
+
+    <!-- DEDUCT STOCK -->
+    <form th:action="@{/admin/inventory/adjust}" method="post">
+        <input type="hidden" name="id" th:value="${item.id}">
+
+        <input
+            name="delta"
+            type="number"
+            min="-999999"
+            max="-1"
+            placeholder="Quantity to deduct"
+            required>
+
+        <input
+            name="reason"
+            placeholder="Reason for deduction"
+            required
+            maxlength="500">
+
+        <button class="btn" type="submit">Deduct stock</button>
+    </form>
+</td>
+
+            </tr><tr th:if="${items.isEmpty()}"><td colspan="4">No inventory items recorded.</td></tr></tbody>
+        </table></div>
+    </section>
+    <section class="card" style="margin-top:20px"><h2>Recent stock movements</h2><div class="table-wrap">
+        <table><thead><tr><th>When</th><th>Item</th><th>Type</th><th>Change</th><th>Reason</th><th>Actor</th></tr></thead>
+            <tbody><tr th:each="movement : ${movements}">
+                <td th:text="${movement.createdAt}">Date</td><td th:text="${movement.inventoryItem.name}">Item</td>
+                <td th:text="${movement.type}">RECEIVED</td><td th:text="${movement.quantityDelta}">0</td>
+                <td th:text="${movement.reason}">Reason</td><td th:text="${movement.actor}">Actor</td>
+            </tr><tr th:if="${movements.isEmpty()}"><td colspan="6">No stock movement history.</td></tr></tbody>
+        </table></div>
+    </section>
+</main></div></body></html>

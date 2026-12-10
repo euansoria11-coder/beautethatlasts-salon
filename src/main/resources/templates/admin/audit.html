@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Change history | Beauté That Lasts</title><link rel="stylesheet" th:href="@{/css/salon.css}"></head>
+<body><div th:replace="~{admin/admin-layout :: shell('Change history', 'Review recorded adds and edits across salon data.', 21, 'Reports', ~{::content})}">
+<main th:fragment="content" class="page-content">
+    <section class="page-head"><div><span class="eyebrow">Reports / Audit</span><h1>Change history</h1><p>Actions made before admin sign-in are recorded as guest; no identity is inferred.</p></div></section>
+    <section class="card"><div class="table-wrap"><table><thead><tr><th>When</th><th>Actor</th><th>Action</th><th>Record</th><th>Before</th><th>After</th></tr></thead>
+        <tbody><tr th:each="event : ${events}">
+            <td th:text="${event.occurredAt}">Date</td><td th:text="${event.actor + ' (' + event.actorType + ')'}">Actor</td>
+            <td th:text="${event.action}">UPDATE</td><td th:text="${event.entityType + ' #' + event.entityId}">Record</td>
+            <td><code th:text="${event.beforeState}">Before</code></td><td><code th:text="${event.afterState}">After</code></td>
+        </tr><tr th:if="${events.isEmpty()}"><td colspan="6">No changes recorded yet.</td></tr></tbody>
+    </table></div></section>
+</main></div></body></html>

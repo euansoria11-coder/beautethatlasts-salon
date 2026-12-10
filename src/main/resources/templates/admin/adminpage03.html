@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>View appointments | Beauté That Lasts</title><link rel="stylesheet" th:href="@{/css/salon.css}"></head>
+<body><div th:replace="~{admin/admin-layout :: shell('View appointments', 'Today’s schedule at a glance. This calendar is for viewing only.', 3, 'Appointments', ~{::content})}">
+<main th:fragment="content" class="page-content">
+    <section class="page-head"><div><span class="eyebrow">Appointments / Staff journey</span><h1>View appointments</h1><p>Today’s schedule at a glance. This calendar is for viewing only.</p></div><span class="page-number">PAGE 03 / 21</span></section>
+    <div class="field-row"><div class="field"><label>Date</label><select><option>06 October 2026</option></select></div><div class="field"><label>Staff</label><select><option>All stylists</option></select></div><div class="field"><label>View</label><select><option>Day schedule</option><option>Week schedule</option></select></div></div>
+    <section class="card"><h2>Saved appointments</h2><p th:text="${appointments.size() + ' appointments in the database'}">0 appointments in the database</p>
+        <div class="table-wrap"><table><thead><tr><th>Customer</th><th>Service</th><th>Date / time</th><th>Status</th></tr></thead><tbody>
+            <tr th:each="appointment : ${appointments}">
+                <td th:text="${appointment.customer.fullName}">Customer</td>
+                <td th:text="${appointment.serviceName}">Service</td>
+                <td th:text="${appointment.appointmentDate + ' ' + appointment.appointmentTime}">Date</td>
+                <td th:text="${appointment.status}">BOOKED</td>
+            </tr><tr th:if="${appointments.isEmpty()}"><td colspan="4">No appointments saved yet.</td></tr>
+        </tbody></table></div>
+    </section><p style="text-align:right"><a class="btn" th:href="@{/admin/page4}">Manage appointments →</a></p>
+</main></div></body></html>

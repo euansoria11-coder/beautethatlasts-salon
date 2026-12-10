@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>One last look | Beauté That Lasts</title><link rel="stylesheet" th:href="@{/css/salon.css}"></head>
+<body><div th:replace="~{user/user-layout :: shell(3, ~{::content})}">
+<main th:fragment="content" class="user-content">
+    <span class="eyebrow">Step 03 · Submit</span><h1>One last look</h1><p>Make sure everything feels right. Review your details before sending the appointment request to the salon.</p>
+    <div class="columns" style="margin-top:30px">
+        <section class="dark-card"><span class="eyebrow">Your selection</span><h2 style="margin-top:12px" th:text="${service.name}">Salon service</h2><hr style="border:0;border-top:1px solid #694a52">
+            <p>Client <strong style="float:right;color:white" th:text="${bookingForm.fullName}">Customer</strong></p>
+            <p>Email <strong style="float:right;color:white" th:text="${bookingForm.email}">customer@example.com</strong></p>
+            <p>Date <strong style="float:right;color:white" th:text="${bookingForm.appointmentDate}">Date</strong></p>
+            <p>Time <strong style="float:right;color:white" th:text="${bookingForm.appointmentTime}">Time</strong></p>
+            <hr style="border:0;border-top:1px solid #694a52"><h2>Total <strong style="float:right;color:var(--rose)" th:text="${'₱' + #numbers.formatDecimal(service.price, 1, 'COMMA', 2, 'POINT')}">₱0.00</strong></h2>
+        </section>
+        <section class="card"><div class="eyebrow">♧</div><h2>A gentle reminder</h2><p>Please arrive 10 minutes early. You can reschedule up to 24 hours before your visit.</p><label style="display:flex;gap:9px;align-items:start;margin-top:24px;font-size:11px"><input type="checkbox" checked>I agree to the booking and cancellation policy.</label></section>
+    </div>
+    <p style="text-align:right;margin-top:18px"><a class="btn" th:href="@{/user/page4}">Continue to payment →</a></p>
+</main></div></body></html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Staff sign in | Beauté That Lasts</title><link rel="stylesheet" th:href="@{/css/salon.css}"></head>
+<body>
+<main class="auth-page">
+    <section class="auth-brand">
+        <a class="brand" th:href="@{/admin/page1}"><span class="brand-mark">✿</span><span class="brand-name">Beauté That Lasts<small>SALON</small></span></a>
+        <div class="auth-copy"><span class="eyebrow">The staff workspace</span><h1>Beautiful care.<br>Seamless days.</h1><p>A thoughtful space for the people behind every salon moment.</p></div>
+        <div class="auth-flower">❀</div>
+    </section>
+    <section class="auth-form-area">
+        <form class="auth-form" th:action="@{/login}" method="post">
+            <div class="auth-meta"><span>Secure staff access</span><span>Page 01 / 21</span></div>
+            <h2>Welcome back.</h2><p>Sign in to prepare for a beautiful day.</p>
+            <p class="notice" th:if="${param.error}">Sign-in failed. Check your username and password.</p>
+            <p class="notice" th:if="${param.logout}">You have signed out.</p>
+            <div class="field"><label for="username">Admin username</label><input id="username" name="username" autocomplete="username" required></div>
+            <div class="field"><label for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password" required></div>
+            <button class="btn" type="submit">Sign in to workspace <span>→</span></button>
+            <p style="margin-top:17px">Need staff access? <a th:href="@{/admin/page2}"><strong>Request access review →</strong></a></p>
+            <p style="font-size:9px">Use the administrator credentials configured for this installation.</p>
+        </form>
+    </section>
+</main>
+</body>
+</html>

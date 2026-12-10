@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Service records | Beauté That Lasts</title><link rel="stylesheet" th:href="@{/css/salon.css}"></head>
+<body><div th:replace="~{admin/admin-layout :: shell('Service records', 'Keep completion notes linked to the appointment.', 9, 'Services', ~{::content})}">
+<main th:fragment="content" class="page-content">
+    <section class="page-head"><div><span class="eyebrow">Services / Visit notes</span><h1>Service records</h1><p>Notes are attached to an appointment and edits are audited.</p></div></section>
+    <p class="notice" th:if="${message}" th:text="${message}"></p><p class="notice" th:if="${error}" th:text="${error}"></p>
+    <section class="card"><h2>Add or update service notes</h2><form th:action="@{/admin/service-records}" method="post">
+        <div class="field"><label>Appointment</label><select name="appointmentId" required><option th:each="appointment : ${appointments}" th:value="${appointment.id}" th:text="${appointment.reference + ' · ' + appointment.customer.fullName + ' · ' + appointment.serviceName}"></option></select></div>
+        <div class="field"><label>Service notes</label><textarea name="notes" required maxlength="3000"></textarea></div>
+        <button class="btn" type="submit">Save service record</button>
+    </form></section>
+    <section class="card" style="margin-top:20px"><h2>Saved service records</h2><div class="table-wrap"><table>
+        <thead><tr><th>Updated</th><th>Appointment</th><th>Customer</th><th>Notes</th></tr></thead>
+        <tbody><tr th:each="record : ${records}">
+            <td th:text="${record.updatedAt}">Date</td><td th:text="${record.appointment.reference}">Reference</td>
+            <td th:text="${record.appointment.customer.fullName}">Customer</td><td th:text="${record.notes}">Notes</td>
+        </tr><tr th:if="${records.isEmpty()}"><td colspan="4">No service records saved.</td></tr></tbody>
+    </table></div></section>
+</main></div></body></html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Join the team | Beauté That Lasts</title><link rel="stylesheet" th:href="@{/css/salon.css}"></head>
+<body>
+<main class="auth-page">
+    <section class="auth-brand">
+        <a class="brand" th:href="@{/admin/page1}"><span class="brand-mark">✿</span><span class="brand-name">Beauté That Lasts<small>SALON</small></span></a>
+        <div class="auth-copy"><span class="eyebrow">The staff workspace</span><h1>Beautiful care.<br>Seamless days.</h1><p>A thoughtful space for the people behind every salon moment.</p></div>
+        <div class="auth-flower">❀</div>
+    </section>
+    <section class="auth-form-area">
+        <form class="auth-form" th:action="@{/staff/request}" method="post">
+            <div class="auth-meta"><span>Secure staff access</span><span>Page 02 / 21</span></div>
+            <h2 style="margin-top:22px">Request staff access.</h2><p>Submit your details for an administrator to review.</p>
+            <p class="notice" th:if="${message}" th:text="${message}"></p><p class="notice" th:if="${error}" th:text="${error}"></p>
+            <div class="field"><label for="fullName">Full name</label><input id="fullName" name="fullName" required maxlength="120"></div>
+            <div class="field"><label for="work-email">Work email</label><input id="work-email" name="email" type="email" required maxlength="254"></div>
+            <div class="field-row"><div class="field"><label for="phone">Phone number</label><input id="phone" name="phone" maxlength="40"></div><div class="field"><label for="employee">Employee ID</label><input id="employee" name="employeeId" maxlength="40"></div></div>
+            <div class="field-row"><div class="field"><label for="role">Requested role</label><select id="role" name="requestedRole"><option>Stylist</option><option>Front desk</option><option>Staff</option></select></div><div class="field"><label for="branch">Branch</label><select id="branch" name="branch"><option>Makati</option><option>BGC</option></select></div></div>
+            <div class="notice"><strong>ⓘ &nbsp;Approval required</strong><br>This saves a staff access request for review. It does not create a login account or send email.</div>
+            <button class="btn" type="submit">Submit access request →</button>
+        </form>
+    </section>
+</main>
+</body>
+</html>

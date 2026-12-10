@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Payments | Beauté That Lasts</title><link rel="stylesheet" th:href="@{/css/salon.css}"></head>
+<body><div th:replace="~{admin/admin-layout :: shell('Payments', 'Record salon payments and update payment status.', 12, 'Point of sale', ~{::content})}">
+<main th:fragment="content" class="page-content">
+    <section class="page-head"><div><span class="eyebrow">Point of sale / Payments</span><h1>Payments</h1><p>Record onsite cash or online GCash, card, and bank-transfer payments. Online transfers and card payments must be verified by staff; this screen does not charge customers through a payment gateway.</p></div></section>
+    <p class="notice" th:if="${message}" th:text="${message}"></p><p class="notice" th:if="${error}" th:text="${error}"></p>
+    <section class="card"><h2>Record a payment</h2><form th:action="@{/admin/payments}" method="post" class="field-row">
+        <div class="field"><label>Appointment</label><select name="appointmentId" required><option th:each="appointment : ${appointments}" th:value="${appointment.id}" th:text="${appointment.reference + ' · ' + appointment.customer.fullName + ' · PHP ' + appointment.price}"></option></select></div>
+        <div class="field"><label>Amount</label><input name="amount" type="number" min="0.01" step="0.01" required></div>
+        <div class="field"><label>Currency</label><input name="currency" value="PHP" maxlength="3" required></div>
+        <div class="field"><label>Payment method</label><select name="paymentMethod"><option>CASH</option><option>GCASH</option><option>CARD</option><option>BANK_TRANSFER</option></select></div>
+        <button class="btn" type="submit">Save payment record</button>
+    </form></section>
+    <section class="card" style="margin-top:20px"><h2>Payment records</h2><div class="table-wrap">
+        <table><thead><tr><th>Created</th><th>Appointment / customer</th><th>Amount</th><th>Method</th><th>Status</th><th>Update status</th></tr></thead>
+        <tbody><tr th:each="payment : ${payments}">
+            <td th:text="${payment.createdAt}">Date</td><td th:text="${payment.appointment.reference + ' · ' + payment.appointment.customer.fullName}">Appointment</td>
+            <td th:text="${payment.currency + ' ' + payment.amount}">PHP 0.00</td><td th:text="${payment.paymentMethod}">CASH</td><td th:text="${payment.status}">PENDING</td>
+            <td><form th:action="@{/admin/payments/status}" method="post">
+                <input type="hidden" name="id" th:value="${payment.id}">
+                <select name="status"><option th:each="status : ${statuses}" th:value="${status}" th:text="${status}" th:selected="${status == payment.status}"></option></select>
+                <input name="providerReference" placeholder="Provider reference">
+                <button class="btn" type="submit">Save</button>
+            </form></td>
+        </tr><tr th:if="${payments.isEmpty()}"><td colspan="6">No payment records.</td></tr></tbody></table>
+    </div></section>
+</main></div></body></html>

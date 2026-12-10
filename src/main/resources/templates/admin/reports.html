@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Salon reports | Beauté That Lasts</title><link rel="stylesheet" th:href="@{/css/salon.css}"></head>
+<body><div th:replace="~{admin/admin-layout :: shell('Salon reports', 'Summary derived from saved salon records.', 21, 'Reports', ~{::content})}">
+<main th:fragment="content" class="page-content">
+    <section class="page-head"><div><span class="eyebrow">Reports / Database</span><h1>Salon reports</h1><p>These totals are calculated from current database records.</p></div></section>
+    <div class="three-columns">
+        <div class="stat"><span>Total appointments</span><strong th:text="${appointmentCount}">0</strong></div>
+        <div class="stat"><span>Booked appointments</span><strong th:text="${bookedAppointments}">0</strong></div>
+        <div class="stat"><span>Inventory items</span><strong th:text="${inventoryCount}">0</strong></div>
+        <div class="stat"><span>Low-stock items</span><strong th:text="${lowStockCount}">0</strong></div>
+        <div class="stat"><span>Recorded paid total</span><strong th:text="${'PHP ' + paidTotal}">PHP 0.00</strong></div>
+        <div class="stat"><span>Staff requests pending</span><strong th:text="${pendingStaffRequests}">0</strong></div>
+    </div>
+    <p style="margin-top:18px"><a class="btn" th:href="@{/admin/audit}">View change history</a></p>
+</main></div></body></html>

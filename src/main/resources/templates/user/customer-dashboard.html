@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>My account | Beauté That Lasts</title><link rel="stylesheet" th:href="@{/css/salon.css}">
+</head>
+<body>
+<div class="user-shell" style="min-height:100vh;padding:18px;background:var(--cream)">
+    <header class="user-topbar" style="border-radius:20px 20px 0 0;background:var(--plum);color:var(--cream);padding:22px 4vw">
+        <a class="brand" th:href="@{/customer/account}"><span class="brand-mark">✿</span><span class="brand-name">Beauté That Lasts<small>SALON</small></span></a>
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+            <a class="btn btn-rose" th:href="@{/user/page2}">Book an appointment →</a>
+            <form th:action="@{/logout}" method="post"><button class="btn btn-light" type="submit">Log out</button></form>
+        </div>
+    </header>
+    <main class="user-content" style="max-width:1180px;margin:0 auto;padding:34px 4vw;background:var(--cream)">
+        <span class="eyebrow">Customer account</span>
+        <h1 th:text="${'Welcome back, ' + customer.fullName + '.'}">Welcome back.</h1>
+        <p>View your appointment history and payment records in one place.</p>
+
+        <section class="columns" style="margin-top:24px">
+            <article class="card">
+                <span class="eyebrow">Profile details</span>
+                <h2 th:text="${customer.fullName}">Customer name</h2>
+                <p th:text="${customer.email}">customer@example.com</p>
+                <p th:text="${customer.phone}">Phone number</p>
+            </article>
+            <article class="dark-card">
+                <span class="eyebrow">Booking reminder</span>
+                <h2>Make time for yourself.</h2>
+                <p>Choose an available salon service and appointment schedule.</p>
+                <a class="btn btn-rose" th:href="@{/user/page2}">Start a new booking →</a>
+            </article>
+        </section>
+
+        <section class="card" style="margin-top:22px">
+            <h2>My appointments</h2>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Date</th><th>Time</th><th>Service</th><th>Reference</th><th>Status</th><th>Amount</th></tr></thead>
+                    <tbody>
+                    <tr th:each="appointment : ${appointments}">
+                        <td th:text="${appointment.appointmentDate}">Date</td>
+                        <td th:text="${appointment.appointmentTime}">Time</td>
+                        <td th:text="${appointment.serviceName}">Service</td>
+                        <td th:text="${appointment.reference}">Reference</td>
+                        <td><span class="pill" th:text="${appointment.status}">BOOKED</span></td>
+                        <td th:text="${'₱' + #numbers.formatDecimal(appointment.price, 1, 'COMMA', 2, 'POINT')}">₱0.00</td>
+                    </tr>
+                    <tr th:if="${appointments.isEmpty()}"><td colspan="6">You do not have any appointments yet.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="card" style="margin-top:22px">
+            <h2>My payment records</h2>
+            <p class="muted">Online gateway payments are not yet connected. Payments shown here are records entered and verified by salon staff.</p>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Date</th><th>Appointment</th><th>Method</th><th>Amount</th><th>Status</th></tr></thead>
+                    <tbody>
+                    <tr th:each="payment : ${payments}">
+                        <td th:text="${payment.createdAt}">Date</td>
+                        <td th:text="${payment.appointment.reference}">Reference</td>
+                        <td th:text="${payment.paymentMethod}">CASH</td>
+                        <td th:text="${payment.currency + ' ' + #numbers.formatDecimal(payment.amount, 1, 'COMMA', 2, 'POINT')}">PHP 0.00</td>
+                        <td><span class="pill" th:text="${payment.status}">PENDING</span></td>
+                    </tr>
+                    <tr th:if="${payments.isEmpty()}"><td colspan="5">No payment records yet.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</div>
+</body>
+</html>

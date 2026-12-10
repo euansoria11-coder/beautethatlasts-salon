@@ -1,0 +1,7 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Until next time | Beauté That Lasts</title><link rel="stylesheet" th:href="@{/css/salon.css}"></head>
+<body><div th:replace="~{user/user-layout :: shell(7, ~{::content})}">
+<main th:fragment="content" class="user-content">
+    <div class="center-message" style="margin-top:9vh"><div class="seal">✿</div><span class="eyebrow">Step 07 · Complete</span><h1>Until next time.</h1><p>Thank you for choosing Beauté That Lasts Salon. We can’t wait to welcome you and make your day a little more beautiful.</p><form th:action="@{/logout}" method="post"><button class="btn" type="submit">Log out securely</button></form></div>
+</main></div></body></html>

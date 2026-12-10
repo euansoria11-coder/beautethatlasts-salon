@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>View service list | Beauté That Lasts</title><link rel="stylesheet" th:href="@{/css/salon.css}"></head>
+<body><div th:replace="~{admin/admin-layout :: shell('View service list', 'The staff catalogue for appointment scheduling and point of sale.', 7, 'Services', ~{::content})}">
+<main th:fragment="content" class="page-content">
+    <section class="page-head"><div><span class="eyebrow">Services / Staff journey</span><h1>View service list</h1><p>The staff catalogue for appointment scheduling and point of sale.</p></div><span class="page-number">PAGE 07 / 21</span></section>
+    <div class="field-row"><div class="field"><label>Search the menu</label><input placeholder="Search services"></div><div class="field"><label>Category</label><select><option>All hair services</option></select></div><div class="field"><label>Use for</label><select><option>Current appointment · AP-0602</option></select></div></div>
+    <div class="three-columns" style="margin:12px 0">
+        <article class="service-card"><span class="pill" style="float:right">Available</span><div class="eyebrow">✂</div><h2 class="serif">Signature Cut &amp; Style</h2><p>A tailored cut, polished styling, and a fresh finish.</p><p>Service price <strong style="float:right">₱850</strong></p><p>Appointment time <strong style="float:right">75 min</strong></p><a class="btn btn-light" th:href="@{/admin/page8}">Select service</a></article>
+        <article class="service-card selected"><span class="pill rose" style="float:right">Selected</span><div class="eyebrow">✧</div><h2 class="serif">Silk Press &amp; Treatment</h2><p>Deep conditioning and a silky, smooth press.</p><p>Service price <strong style="float:right">₱1,200</strong></p><p>Appointment time <strong style="float:right">90 min</strong></p><a class="btn" th:href="@{/admin/page8}">Selected for Mia</a></article>
+        <article class="service-card"><span class="pill" style="float:right">Available</span><div class="eyebrow">♧</div><h2 class="serif">Balayage &amp; Tone</h2><p>Hand-painted dimension with a balanced tone.</p><p>Service price <strong style="float:right">₱2,800</strong></p><p>Appointment time <strong style="float:right">3 hrs</strong></p><a class="btn btn-light" th:href="@{/admin/page8}">Select service</a></article>
+    </div>
+    <section class="dark-card"><h2>Current selection</h2><p>Mia Santos · Silk Press &amp; Treatment · 90 minutes · ₱1,200</p><a class="btn btn-rose" th:href="@{/admin/page8}">Continue to service →</a></section>
+</main></div></body></html>

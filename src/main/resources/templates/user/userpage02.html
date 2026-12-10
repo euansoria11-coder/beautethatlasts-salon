@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Choose your moment | Beauté That Lasts</title><link rel="stylesheet" th:href="@{/css/salon.css}"></head>
+<body><div th:replace="~{user/user-layout :: shell(2, ~{::content})}">
+<main th:fragment="content" class="user-content">
+    <span class="eyebrow">Step 02 · Book</span><h1>Choose your moment</h1><p>Select a service, then find a date and time that feels right for you.</p>
+    <form th:action="@{/user/review}" th:object="${bookingForm}" method="post">
+        <p class="pill" th:if="${bookingError != null}" th:text="${bookingError}"></p>
+        <div th:if="${#fields.hasAnyErrors()}" class="card" role="alert">
+            <p>Please check the highlighted fields and try again.</p>
+        </div>
+        <h2 class="eyebrow" style="margin-top:30px">01 — Your account details</h2>
+        <section class="card" aria-label="Signed-in customer details">
+            <div class="field-row">
+                <div><span class="eyebrow">Full name</span><p style="margin:6px 0" th:text="*{fullName}">Customer name</p></div>
+                <div><span class="eyebrow">Email address</span><p style="margin:6px 0" th:text="*{email}">customer@example.com</p></div>
+            </div>
+            <div style="margin-top:12px"><span class="eyebrow">Phone number</span><p style="margin:6px 0" th:text="*{phone}">Phone number</p></div>
+            <p class="muted" style="margin-bottom:0">These details come from your signed-in account.</p>
+        </section>
+        <input type="hidden" th:field="*{fullName}">
+        <input type="hidden" th:field="*{email}">
+        <input type="hidden" th:field="*{phone}">
+        <h2 class="eyebrow" style="margin-top:30px">02 — Select a service</h2>
+        <div class="stack">
+            <label class="service-card" th:each="option : ${services}">
+                <input type="radio" th:field="*{serviceCode}" th:value="${option.code}" required>
+                <strong th:text="${option.name}">Salon service</strong>
+                <span class="price" th:text="${'₱' + #numbers.formatDecimal(option.price, 1, 'COMMA', 2, 'POINT')}">₱0.00</span>
+                <p th:text="${option.description}">Service details</p>
+            </label>
+        </div>
+        <small th:if="${#fields.hasErrors('serviceCode')}" th:errors="*{serviceCode}"></small>
+        <div class="columns" style="margin-top:24px">
+            <div class="field"><label for="appointmentDate">Appointment date</label><input id="appointmentDate" type="date" th:field="*{appointmentDate}" th:attr="min=${minDate}" required><small th:if="${#fields.hasErrors('appointmentDate')}" th:errors="*{appointmentDate}"></small></div>
+            <div class="field"><label for="appointmentTime">Appointment time</label><input id="appointmentTime" type="time" th:field="*{appointmentTime}" required><small th:if="${#fields.hasErrors('appointmentTime')}" th:errors="*{appointmentTime}"></small></div>
+        </div>
+        <p style="text-align:right;margin-top:24px"><button class="btn" type="submit">Review booking →</button></p>
+    </form>
+</main></div></body></html>

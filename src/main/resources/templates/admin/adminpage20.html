@@ -1,0 +1,7 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Transaction completed | Beauté That Lasts</title><link rel="stylesheet" th:href="@{/css/salon.css}"></head>
+<body><div th:replace="~{admin/admin-layout :: shell('Transaction completed', 'The visit, payment, and inventory movements are now recorded.', 20, 'Inventory', ~{::content})}">
+<main th:fragment="content" class="page-content"><section class="page-head"><div><span class="eyebrow">Inventory / Staff journey</span><h1>Transaction completed</h1><p>The visit, payment, and inventory movements are now recorded.</p></div><span class="page-number">PAGE 20 / 21</span></section>
+    <div class="center-message"><div class="seal">✓</div><span class="eyebrow">Completed · BTL-20261006-002</span><h1>Everything is in its place.</h1><p>Payment received, service usage deducted, and stock balances checked.</p><div class="three-columns" style="margin:25px 0;text-align:left"><div class="stat"><span>Payment</span><strong>₱1,900</strong><small>Cash · Completed</small></div><div class="stat"><span>Service</span><strong>SR-0602</strong><small>Mia Santos · Completed</small></div><div class="stat"><span>Usage posted</span><strong>85 mL</strong><small>3 inventory items</small></div></div><a class="btn" th:href="@{/admin/page21}">View daily report →</a></div>
+</main></div></body></html>

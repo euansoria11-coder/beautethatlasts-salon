@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Manage services | Beauté That Lasts</title><link rel="stylesheet" th:href="@{/css/salon.css}"></head>
+<body><div th:replace="~{admin/admin-layout :: shell('Manage services', 'Add and update the salon service catalog.', 6, 'Services', ~{::content})}">
+<main th:fragment="content" class="page-content">
+    <section class="page-head"><div><span class="eyebrow">Services / Database</span><h1>Manage services</h1><p>Changes are saved to the database and recorded in change history.</p></div></section>
+    <p class="notice" th:if="${message}" th:text="${message}"></p><p class="notice" th:if="${error}" th:text="${error}"></p>
+    <section class="card"><h2>Add a service</h2>
+        <form th:action="@{/admin/services}" method="post" class="field-row">
+            <div class="field"><label>Code</label><input name="code" required maxlength="40"></div>
+            <div class="field"><label>Name</label><input name="name" required maxlength="120"></div>
+            <div class="field"><label>Price (PHP)</label><input name="price" type="number" min="0" step="0.01" required></div>
+            <div class="field"><label>Duration (minutes)</label><input name="durationMinutes" type="number" min="1" required></div>
+            <div class="field"><label>Description</label><input name="description" required maxlength="500"></div>
+            <button class="btn" type="submit">Add service</button>
+        </form>
+    </section>
+    <section class="card" style="margin-top:20px"><h2>Active services</h2>
+        <div class="stack">
+            <article class="dark-card" th:each="service : ${services}">
+                <form th:action="@{/admin/services/update}" method="post" class="field-row">
+                    <input type="hidden" name="id" th:value="${service.id}">
+                    <div class="field"><label>Code</label><input th:value="${service.code}" readonly></div>
+                    <div class="field"><label>Name</label><input name="name" th:value="${service.name}" required></div>
+                    <div class="field"><label>Price</label><input name="price" type="number" min="0" step="0.01" th:value="${service.price}" required></div>
+                    <div class="field"><label>Duration minutes</label><input name="durationMinutes" type="number" min="1" th:value="${service.durationMinutes}" required></div>
+                    <div class="field"><label>Description</label><input name="description" th:value="${service.description}" required></div>
+                    <button class="btn" type="submit">Save changes</button>
+                </form>
+                <form th:action="@{/admin/services/archive}" method="post" style="margin-top:10px">
+                    <input type="hidden" name="id" th:value="${service.id}">
+                    <button class="btn btn-light" type="submit">Archive service</button>
+                </form>
+            </article>
+            <p th:if="${services.isEmpty()}">No active services.</p>
+        </div>
+    </section>
+</main></div></body></html>

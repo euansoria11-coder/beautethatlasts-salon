@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Complete your booking | Beauté That Lasts</title><link rel="stylesheet" th:href="@{/css/salon.css}"></head>
+<body><div th:replace="~{user/user-layout :: shell(4, ~{::content})}">
+<main th:fragment="content" class="user-content">
+    <span class="eyebrow">Step 04 · Payment</span><h1>Complete your booking</h1><p>Choose your payment arrangement after the salon confirms your appointment. Online payment processing is not connected yet.</p>
+    <div class="columns" style="margin-top:28px">
+        <section>
+            <h2 class="eyebrow">Payment arrangement</h2>
+            <div class="card" style="margin-top:18px">
+                <h3>Onsite or online payment</h3>
+                <p>Onsite payment can be recorded by salon staff. Online payment will be available after a secure payment provider is connected. No online charge is made by this demo.</p>
+            </div>
+            <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
+                <button id="open-confirm-dialog" class="btn btn-rose" type="button">Confirm appointment →</button>
+                <a class="btn btn-light" th:href="@{/user/page2}">Edit booking details</a>
+            </div>
+        </section>
+        <aside class="dark-card" th:if="${service != null}">
+            <span class="eyebrow">Your selection</span>
+            <h2 style="margin-top:12px" th:text="${service.name}">Salon service</h2>
+            <hr style="border:0;border-top:1px solid #694a52">
+            <p>Date <strong style="float:right;color:white" th:text="${bookingForm.appointmentDate}">Date</strong></p>
+            <p>Time <strong style="float:right;color:white" th:text="${bookingForm.appointmentTime}">Time</strong></p>
+            <p>Client <strong style="float:right;color:white" th:text="${bookingForm.fullName}">Customer</strong></p>
+            <p>Email <strong style="float:right;color:white" th:text="${bookingForm.email}">customer@example.com</strong></p>
+            <p>Phone <strong style="float:right;color:white" th:text="${bookingForm.phone}">+63 900 000 0000</strong></p>
+            <hr style="border:0;border-top:1px solid #694a52">
+            <h2>Total <strong style="float:right;color:var(--rose)" th:text="${'₱' + #numbers.formatDecimal(service.price, 1, 'COMMA', 2, 'POINT')}">₱0.00</strong></h2>
+        </aside>
+        <aside class="dark-card" th:if="${service == null}">
+            <span class="eyebrow">Your selection</span>
+            <h2 style="margin-top:12px">Choose an active service</h2>
+            <hr style="border:0;border-top:1px solid #694a52">
+            <p>Date <strong style="float:right;color:white" th:text="${bookingForm.appointmentDate}">Date</strong></p>
+            <p>Time <strong style="float:right;color:white" th:text="${bookingForm.appointmentTime}">Time</strong></p>
+            <p>Client <strong style="float:right;color:white" th:text="${bookingForm.fullName}">Customer</strong></p>
+        </aside>
+    </div>
+
+    <dialog id="booking-confirm-dialog"
+            class="confirm-dialog"
+            aria-labelledby="confirm-dialog-title"
+            th:attr="data-open-on-load=${openConfirmDialog == true}">
+        <form id="confirm-booking-form" th:action="@{/appointments}" th:object="${bookingForm}" method="post" novalidate>
+            <input type="hidden" name="confirmSubmission" value="true">
+            <div class="confirm-dialog-head">
+                <div>
+                    <span class="eyebrow">Session confirmation</span>
+                    <h2 id="confirm-dialog-title">Confirm your appointment</h2>
+                    <p style="margin:0;color:var(--muted);font-size:11px">Verify your booking session details before finalizing.</p>
+                </div>
+                <button id="close-confirm-dialog" class="dialog-close" type="button" aria-label="Close confirmation dialogue">×</button>
+            </div>
+
+            <div class="confirm-dialog-summary">
+                <div>
+                    <div id="confirm-summary-service" th:text="${service != null ? service.name : 'Select a service'}">Salon service</div>
+                    <small id="confirm-summary-schedule" style="color:#d6b9b5"
+                           th:text="${(bookingForm.appointmentDate != null ? bookingForm.appointmentDate : '—') + ' · ' + (bookingForm.appointmentTime != null ? bookingForm.appointmentTime : '—')}">Date · Time</small>
+                </div>
+                <strong id="confirm-summary-price"
+                        th:text="${service != null ? '₱' + #numbers.formatDecimal(service.price, 1, 'COMMA', 2, 'POINT') : '₱0.00'}">₱0.00</strong>
+            </div>
+
+            <div id="confirm-validation-alert"
+                 class="notice error"
+                 role="alert"
+                 th:classappend="${#fields.hasAnyErrors() or confirmationError != null} ? '' : ' is-hidden'">
+                <span th:if="${confirmationError != null}" th:text="${confirmationError}">Choose today or a future appointment date.</span>
+                <span th:if="${confirmationError == null and #fields.hasGlobalErrors()}" th:errors="*{global}">Please check your booking details.</span>
+                <span th:if="${confirmationError == null and !#fields.hasGlobalErrors()}">Please correct the highlighted session fields before confirming.</span>
+            </div>
+
+            <div class="card" style="margin-bottom:18px">
+                <span class="eyebrow">Booking under account</span>
+                <p style="margin:6px 0" th:text="${bookingForm.fullName}">Customer name</p>
+                <p style="margin:6px 0" th:text="${bookingForm.email}">customer@example.com</p>
+                <p style="margin:6px 0" th:text="${bookingForm.phone}">Phone number</p>
+            </div>
+            <input type="hidden" th:field="*{fullName}">
+            <input type="hidden" th:field="*{email}">
+            <input type="hidden" th:field="*{phone}">
+
+            <div class="field-row">
+                <div class="field">
+                    <label for="confirmServiceCode">Service</label>
+                    <select id="confirmServiceCode" th:field="*{serviceCode}" required
+                            th:attr="aria-invalid=${#fields.hasErrors('serviceCode')}">
+                        <option value="">Choose a salon service</option>
+                        <option th:each="option : ${services}"
+                                th:value="${option.code}"
+                                th:attr="data-price=${option.price},data-name=${option.name}"
+                                th:text="${option.name + ' (₱' + #numbers.formatDecimal(option.price, 1, 'COMMA', 2, 'POINT') + ')'}">
+                            Salon service
+                        </option>
+                    </select>
+                    <small class="field-error" data-error-for="confirmServiceCode" th:if="${#fields.hasErrors('serviceCode')}" th:errors="*{serviceCode}"></small>
+                    <small class="field-error" data-error-for="confirmServiceCode" th:unless="${#fields.hasErrors('serviceCode')}"></small>
+                </div>
+            </div>
+
+            <div class="field-row">
+                <div class="field">
+                    <label for="confirmAppointmentDate">Appointment date</label>
+                    <input id="confirmAppointmentDate" type="date" th:field="*{appointmentDate}" th:attr="min=${minDate},aria-invalid=${#fields.hasErrors('appointmentDate')}" required>
+                    <small class="field-error" data-error-for="confirmAppointmentDate" th:if="${#fields.hasErrors('appointmentDate')}" th:errors="*{appointmentDate}"></small>
+                    <small class="field-error" data-error-for="confirmAppointmentDate" th:unless="${#fields.hasErrors('appointmentDate')}"></small>
+                </div>
+                <div class="field">
+                    <label for="confirmAppointmentTime">Appointment time</label>
+                    <input id="confirmAppointmentTime" type="time" th:field="*{appointmentTime}" th:attr="aria-invalid=${#fields.hasErrors('appointmentTime')}" required>
+                    <small class="field-error" data-error-for="confirmAppointmentTime" th:if="${#fields.hasErrors('appointmentTime')}" th:errors="*{appointmentTime}"></small>
+                    <small class="field-error" data-error-for="confirmAppointmentTime" th:unless="${#fields.hasErrors('appointmentTime')}"></small>
+                </div>
+            </div>
+
+            <div class="confirm-dialog-actions">
+                <button id="cancel-confirm-dialog" class="btn btn-light" type="button">Cancel</button>
+                <button id="submit-confirm-dialog" class="btn btn-rose" type="submit">Confirm &amp; book →</button>
+            </div>
+        </form>
+    </dialog>
+
+    <script>
+        (function () {
+            const dialog = document.getElementById('booking-confirm-dialog');
+            const openBtn = document.getElementById('open-confirm-dialog');
+            const closeBtn = document.getElementById('close-confirm-dialog');
+            const cancelBtn = document.getElementById('cancel-confirm-dialog');
+            const form = document.getElementById('confirm-booking-form');
+            const alertBox = document.getElementById('confirm-validation-alert');
+            if (!dialog || !openBtn || !form) {
+                return;
+            }
+
+            const fields = {
+                confirmServiceCode: document.getElementById('confirmServiceCode'),
+                confirmAppointmentDate: document.getElementById('confirmAppointmentDate'),
+                confirmAppointmentTime: document.getElementById('confirmAppointmentTime')
+            };
+
+            const summaryService = document.getElementById('confirm-summary-service');
+            const summarySchedule = document.getElementById('confirm-summary-schedule');
+            const summaryPrice = document.getElementById('confirm-summary-price');
+
+            function getTodayIso() {
+                const minAttr = fields.confirmAppointmentDate.getAttribute('min');
+                if (minAttr && /^\d{4}-\d{2}-\d{2}$/.test(minAttr)) {
+                    return minAttr;
+                }
+                const now = new Date();
+                const month = String(now.getMonth() + 1).padStart(2, '0');
+                const day = String(now.getDate()).padStart(2, '0');
+                return now.getFullYear() + '-' + month + '-' + day;
+            }
+
+            function validateField(id) {
+                const input = fields[id];
+                const value = (input.value || '').trim();
+                let message = '';
+
+                if (id === 'confirmServiceCode') {
+                    if (!value) message = 'Choose a valid salon service.';
+                } else if (id === 'confirmAppointmentDate') {
+                    if (!value) message = 'Choose an appointment date.';
+                    else if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) message = 'Enter a valid appointment date.';
+                    else if (value < getTodayIso()) message = 'Choose today or a future appointment date.';
+                } else if (id === 'confirmAppointmentTime') {
+                    if (!value) message = 'Choose an appointment time.';
+                    else if (!/^\d{2}:\d{2}(:\d{2})?$/.test(value)) message = 'Enter a valid appointment time.';
+                }
+
+                const errorEl = document.querySelector('[data-error-for="' + id + '"]');
+                if (errorEl) {
+                    errorEl.textContent = message;
+                }
+                input.setAttribute('aria-invalid', message ? 'true' : 'false');
+                return !message;
+            }
+
+            function updateSummary() {
+                const serviceSelect = fields.confirmServiceCode;
+                const option = serviceSelect.options[serviceSelect.selectedIndex];
+                const serviceName = option && option.dataset.name ? option.dataset.name : 'Select a service';
+                const priceNum = option && option.dataset.price ? Number(option.dataset.price) : 0;
+                if (summaryService) {
+                    summaryService.textContent = serviceName;
+                }
+                if (summaryPrice) {
+                    summaryPrice.textContent = '₱' + priceNum.toLocaleString('en-PH', {
+                        minimumFractionDigits: 2,
+                        maximumFractionDigits: 2
+                    });
+                }
+                if (summarySchedule) {
+                    const dateText = fields.confirmAppointmentDate.value || '—';
+                    const timeText = fields.confirmAppointmentTime.value || '—';
+                    summarySchedule.textContent = dateText + ' · ' + timeText;
+                }
+            }
+
+            function openDialog() {
+                updateSummary();
+                if (typeof dialog.showModal === 'function') {
+                    if (dialog.open) dialog.close();
+                    dialog.showModal();
+                } else {
+                    dialog.setAttribute('open', 'open');
+                }
+            }
+
+            function closeDialog() {
+                if (typeof dialog.close === 'function') {
+                    dialog.close();
+                } else {
+                    dialog.removeAttribute('open');
+                }
+            }
+
+            openBtn.addEventListener('click', openDialog);
+            if (closeBtn) closeBtn.addEventListener('click', closeDialog);
+            if (cancelBtn) cancelBtn.addEventListener('click', closeDialog);
+
+            Object.keys(fields).forEach(function (id) {
+                const input = fields[id];
+                const eventName = input.tagName === 'SELECT' ? 'change' : 'input';
+                input.addEventListener(eventName, function () {
+                    validateField(id);
+                    updateSummary();
+                });
+                input.addEventListener('blur', function () {
+                    validateField(id);
+                });
+            });
+
+            form.addEventListener('submit', function (event) {
+                let firstInvalid = null;
+                Object.keys(fields).forEach(function (id) {
+                    const valid = validateField(id);
+                    if (!valid && !firstInvalid) {
+                        firstInvalid = fields[id];
+                    }
+                });
+
+                if (firstInvalid) {
+                    event.preventDefault();
+                    if (alertBox) {
+                        alertBox.textContent = 'Please correct the highlighted session fields before confirming.';
+                        alertBox.classList.remove('is-hidden');
+                    }
+                    firstInvalid.focus();
+                } else if (alertBox) {
+                    alertBox.classList.add('is-hidden');
+                }
+            });
+
+            if (dialog.dataset.openOnLoad === 'true') {
+                openDialog();
+            }
+        })();
+    </script>
+</main></div></body></html>

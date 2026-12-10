@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: beautethatlasts-salon
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /actuator/health
+    envVars:
+      - key: DB_URL
+        sync: false
+      - key: DB_USERNAME
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: DB_ADMIN_USERNAME
+        sync: false
+      - key: DB_ADMIN_PASSWORD
+        sync: false

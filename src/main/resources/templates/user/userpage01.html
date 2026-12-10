@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Welcome | Beauté That Lasts</title><link rel="stylesheet" th:href="@{/css/salon.css}"></head>
+<body>
+<main class="user-shell" style="min-height:100vh;padding:18px;background:var(--cream)">
+    <section style="min-height:calc(100vh - 36px);position:relative;display:grid;grid-template-rows:auto 1fr;overflow:hidden;border-radius:24px;background:var(--plum);color:var(--cream)">
+        <a class="brand" style="margin:38px 4vw 0;border:0" th:href="@{/user/page1}"><span class="brand-mark">✿</span><span class="brand-name">Beauté That Lasts<small>SALON</small></span></a>
+        <div class="auth-form" style="align-self:center;margin:0 auto;padding:35px 20px;color:var(--cream)">
+            <h2 style="margin-top:0;font-size:42px">Welcome</h2>
+            <p style="color:#d0b4b2">Sign in to book your next salon moment.</p>
+            <form th:action="@{/login}" method="post">
+                <div class="field"><label style="color:#f1ddd2" for="client-email">Email address</label><input id="client-email" name="username" type="email" placeholder="you@example.com" autocomplete="username" required></div>
+                <div class="field"><label style="color:#f1ddd2" for="client-password">Password</label><input id="client-password" name="password" type="password" placeholder="Your password" autocomplete="current-password" required></div>
+                <p class="notice" th:if="${param.error}">Invalid email or password. Please try again.</p>
+            <p class="notice" th:if="${param.logout}">You have signed out successfully.</p>
+            <p class="notice" th:if="${registrationSuccess}" th:text="${registrationSuccess}"></p>
+            <button class="btn btn-rose" type="submit">Sign in <span>→</span></button>
+            </form>
+            <p style="margin-top:20px;text-align:center;color:#d0b4b2">New to our salon? <a th:href="@{/customer/register}"><strong style="color:var(--rose)">Create an account</strong></a></p>
+        </div>
+        <span style="position:absolute;bottom:16px;left:50%;color:#d0b4b2;font-size:9px;transform:translateX(-50%)">A LITTLE TIME FOR YOURSELF, BEAUTIFULLY SPENT</span>
+    </section>
+</main>
+</body>
+</html>

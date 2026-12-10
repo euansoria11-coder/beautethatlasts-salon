@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Help us stay beautiful | Beauté That Lasts</title><link rel="stylesheet" th:href="@{/css/salon.css}"></head>
+<body><div th:replace="~{user/user-layout :: shell(6, ~{::content})}">
+<main th:fragment="content" class="user-content">
+    <span class="eyebrow">Step 06 · Feedback</span><h1>Help us stay beautiful.</h1><p>Your feedback helps us make every salon moment more thoughtful.</p>
+    <form class="card" style="max-width:680px;margin:28px auto" th:action="@{/user/page7}" method="get"><h2>How was your visit?</h2><p>Silk Press &amp; Treatment · 18 October 2026</p>
+        <div class="field"><label>Rate your experience</label><div class="choice-row" role="radiogroup" aria-label="Rate your experience"><label class="choice"><input type="radio" name="rating">★</label><label class="choice"><input type="radio" name="rating">★★</label><label class="choice"><input type="radio" name="rating">★★★</label><label class="choice selected"><input type="radio" name="rating" checked>★★★★</label><label class="choice"><input type="radio" name="rating">★★★★★</label></div></div>
+        <div class="field"><label for="feedback">Anything you’d like us to know?</label><textarea id="feedback" placeholder="Share a note with our team..."></textarea></div>
+        <label style="font-size:10px"><input type="checkbox"> Share my feedback anonymously</label><p style="text-align:right"><button class="btn" type="submit">Send feedback →</button></p>
+    </form>
+</main></div></body></html>

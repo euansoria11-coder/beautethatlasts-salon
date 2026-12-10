@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<body>
+<div th:fragment="shell(title, subtitle, page, section, content)" class="admin-shell">
+    <aside class="sidebar">
+        <a class="brand" th:href="@{/admin/page3}">
+            <span class="brand-mark">✿</span>
+            <span class="brand-name">Beauté That Lasts<small>SALON</small></span>
+        </a>
+        <div class="side-intro">
+            <span class="eyebrow">Staff workspace</span>
+            <h2>The daily edit.</h2>
+            <p>Care, from start to finish.</p>
+        </div>
+        <nav aria-label="Staff workspace">
+            <div class="nav-group">
+                <div class="nav-title">Appointments</div>
+                <a class="nav-link" th:href="@{/admin/page3}" th:classappend="${page == 3 ? ' active' : ''}">View appointments</a>
+                <a class="nav-link" th:href="@{/admin/page4}" th:classappend="${page == 4 ? ' active' : ''}">Manage appointments</a>
+            </div>
+            <div class="nav-group">
+                <div class="nav-title">Services</div>
+                <a class="nav-link" th:href="@{/admin/services}" th:classappend="${page == 6 or page == 7 ? ' active' : ''}">Manage services</a>
+                <a class="nav-link" th:href="@{/admin/service-records}" th:classappend="${page == 8 or page == 9 ? ' active' : ''}">Process service</a>
+            </div>
+            <div class="nav-group">
+                <div class="nav-title">Point of sale</div>
+                <a class="nav-link" th:href="@{/admin/payments}" th:classappend="${page >= 10 and page <= 13 ? ' active' : ''}">Process payment</a>
+            </div>
+            <div class="nav-group">
+                <div class="nav-title">Inventory</div>
+                <a class="nav-link" th:href="@{/admin/inventory}" th:classappend="${page >= 14 and page <= 20 ? ' active' : ''}">Manage inventory</a>
+            </div>
+            <div class="nav-group">
+                <div class="nav-title">Reports</div>
+                <a class="nav-link" th:href="@{/admin/staff-requests}">Staff access requests</a>
+                <a class="nav-link" th:href="@{/admin/feedback}">Customer feedback</a>
+                <a class="nav-link" th:href="@{/admin/reports}" th:classappend="${page == 21 ? ' active' : ''}">Generate reports</a>
+                <a class="nav-link" th:href="@{/admin/audit}">Change history</a>
+            </div>
+        </nav>
+        <div class="side-foot">Makati branch<br />Thoughtful care, every day.</div>
+    </aside>
+    <div class="admin-main">
+        <header class="topbar">
+            <span th:text="${'OPERATIONS / ' + #strings.toUpperCase(section)}">OPERATIONS / APPOINTMENTS</span>
+            <div class="topbar-user"><span class="avatar">A</span><span><strong>Signed in</strong><br />Administrator</span>
+                <form th:action="@{/logout}" method="post"><button class="btn" type="submit">Sign out</button></form></div>
+        </header>
+        <main class="page-content" th:replace="${content}">
+            <section class="page-head"><div><span class="eyebrow">Staff journey</span><h1 th:text="${title}">Page title</h1><p th:text="${subtitle}">Page description</p></div><span class="page-number" th:text="${'PAGE ' + #numbers.formatInteger(page, 2) + ' / 21'}">PAGE 03 / 21</span></section>
+        </main>
+    </div>
+</div>
+</body>
+</html>

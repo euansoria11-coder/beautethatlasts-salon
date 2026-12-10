@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Staff requests | Beauté That Lasts</title><link rel="stylesheet" th:href="@{/css/salon.css}"></head>
+<body><div th:replace="~{admin/admin-layout :: shell('Staff access requests', 'Review staff requests stored in the database.', 2, 'Staff', ~{::content})}">
+<main th:fragment="content" class="page-content">
+    <section class="page-head"><div><span class="eyebrow">Staff / Access</span><h1>Staff access requests</h1><p>Approve or reject requests; every review is recorded in change history.</p></div></section>
+    <p class="notice" th:if="${message}" th:text="${message}"></p><p class="notice" th:if="${error}" th:text="${error}"></p>
+    <section class="card"><div class="table-wrap"><table><thead><tr><th>Name / contact</th><th>Role</th><th>Branch</th><th>Status</th><th>Review</th></tr></thead>
+        <tbody><tr th:each="request : ${requests}">
+            <td><strong th:text="${request.fullName}">Name</strong><br><span th:text="${request.email}">Email</span><br><span th:text="${request.phone}">Phone</span></td>
+            <td th:text="${request.requestedRole}">Role</td><td th:text="${request.branch}">Branch</td>
+            <td th:text="${request.status}">PENDING</td>
+            <td><form th:action="@{/admin/staff-requests/review}" method="post">
+                <input type="hidden" name="id" th:value="${request.id}">
+                <select name="status"><option value="APPROVED">Approve</option><option value="REJECTED">Reject</option></select>
+                <button class="btn" type="submit">Save decision</button>
+            </form></td>
+        </tr><tr th:if="${requests.isEmpty()}"><td colspan="5">No staff requests have been submitted.</td></tr></tbody>
+    </table></div></section>
+</main></div></body></html>

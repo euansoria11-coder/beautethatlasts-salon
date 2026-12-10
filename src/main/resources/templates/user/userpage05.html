@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Booking receipt | Beauté That Lasts</title><link rel="stylesheet" th:href="@{/css/salon.css}"></head>
+<body><div th:replace="~{user/user-layout :: shell(5, ~{::content})}">
+<main th:fragment="content" class="user-content">
+    <div class="center-message"><div class="seal">✓</div><span class="eyebrow">Step 05 · Request received</span><h1 th:text="${'Thank you, ' + appointment.customer.fullName + '.'}">Your booking request is received.</h1><p>Your appointment request is saved. Please wait for the salon to confirm your schedule before making payment.</p>
+        <section class="dark-card" style="margin:26px auto;text-align:left;max-width:620px"><div style="display:flex;justify-content:space-between"><h2>Beauté That Lasts</h2><span class="eyebrow">Booking receipt</span></div><hr style="border:0;border-top:1px solid #694a52"><div class="field-row"><p>Reference<br><strong style="color:white" th:text="${appointment.reference}">Reference</strong></p><p>Booking status<br><span class="pill" th:text="${appointment.status}">BOOKED</span></p></div><div class="field-row"><p>Appointment date<br><strong style="color:white" th:text="${appointment.appointmentDate}">Date</strong></p><p>Time<br><strong style="color:white" th:text="${appointment.appointmentTime}">Time</strong></p></div><p>Confirmation email<br><strong style="color:white" th:text="${appointment.customer.email}">customer@example.com</strong></p><hr style="border:0;border-top:1px solid #694a52"><p th:text="${appointment.serviceName}">Salon service</p><p>Total <strong style="float:right;color:var(--rose)" th:text="${'₱' + #numbers.formatDecimal(appointment.price, 1, 'COMMA', 2, 'POINT')}">₱0.00</strong></p></section>
+        <a class="btn btn-light" th:href="@{/user/page6}">Continue to feedback →</a>
+    </div>
+</main></div></body></html>
